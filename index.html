@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="https://augustineiacopelli.github.io/appaday/icons/208.png">
+<meta name="apple-mobile-web-app-title" content="Pull Point">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="https://augustineiacopelli.github.io/appaday/manifests/208.webmanifest">
+<script src="https://augustineiacopelli.github.io/appaday/save.js" defer></script>
+<title>Pull Point | AppADay 208</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1B120D;
+  --bg2: #26180F;
+  --bg3: #33211540;
+  --line: #4A3326;
+  --crema: #F1DFC4;
+  --muted: #C4AE90;
+  --copper: #D9915A;
+  --copper-d: #B87333;
+  --accent: #C8401A;
+  --accent-t: #F0714A;
+  --on-accent: #FFF8EE;
+  --danger: #FF7A5C;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(120% 60% at 50% -10%, #3A2214 0%, var(--bg) 60%) fixed;
+  color: var(--crema);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+}
+a { color: var(--copper); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--copper); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+header.top {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: calc(0.5rem + env(safe-area-inset-top)) 0.75rem 0.5rem;
+  background: #1B120Dee;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.brandwrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.backlink { font-size: 0.78rem; text-decoration: none; color: var(--copper); min-height: 1.4rem; display: inline-flex; align-items: center; }
+.brand { display: flex; align-items: center; gap: 0.4rem; font-family: var(--serif); font-weight: 700; font-size: 1.35rem; line-height: 1.1; }
+.brand .ico { color: var(--accent-t); }
+.chip {
+  min-height: 44px; padding: 0 0.85rem; border-radius: 22px;
+  border: 1px solid var(--copper-d); background: var(--bg2); color: var(--crema);
+  font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.35rem;
+}
+.iconbtn {
+  width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--line);
+  background: var(--bg2); display: inline-flex; align-items: center; justify-content: center;
+}
+.ico { display: inline-flex; line-height: 0; }
+.ico svg { width: 1.35rem; height: 1.35rem; }
+
+main { flex: 1; width: 100%; max-width: 40rem; margin: 0 auto; padding: 1rem 0.85rem calc(6.5rem + env(safe-area-inset-bottom)); }
+.panel[hidden] { display: none; }
+h2 { font-family: var(--serif); font-size: 1.5rem; margin: 0.2rem 0 0.2rem; line-height: 1.15; }
+h3 { font-family: var(--serif); font-size: 1.1rem; margin: 0 0 0.5rem; }
+.lead { color: var(--muted); margin: 0 0 1rem; font-size: 0.95rem; }
+.card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 1rem; margin-bottom: 0.9rem; }
+.small { font-size: 0.85rem; color: var(--muted); }
+.note { font-size: 0.85rem; color: var(--muted); border-left: 3px solid var(--copper-d); padding-left: 0.6rem; margin: 0.6rem 0 0; }
+.warn { color: var(--danger); font-weight: 700; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.25rem 0 0.75rem; }
+.pill {
+  min-height: 44px; padding: 0 1rem; border-radius: 22px; border: 1px solid var(--line);
+  background: var(--bg2); color: var(--crema); font-weight: 500;
+}
+.pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.btn {
+  min-height: 48px; padding: 0 1.25rem; border-radius: 14px; border: 1px solid var(--copper-d);
+  background: var(--bg2); color: var(--crema); font-weight: 700;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.danger { border-color: var(--danger); color: var(--danger); }
+.btn[aria-disabled="true"] { opacity: 0.45; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+
+/* steps */
+.steps { list-style: none; margin: 0; padding: 0; }
+.step {
+  display: flex; align-items: flex-start; gap: 0.7rem; width: 100%; min-height: 48px; text-align: left;
+  background: none; border: 0; border-top: 1px solid var(--line); padding: 0.65rem 0.1rem;
+}
+.steps li:first-child .step { border-top: 0; }
+.box {
+  flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--copper-d);
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 0.1rem; color: transparent; font-weight: 700;
+}
+.step[aria-checked="true"] .box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.step[aria-checked="true"] .stitle { color: var(--muted); text-decoration: line-through; }
+.stitle { font-weight: 700; display: block; }
+.sdesc { font-size: 0.85rem; color: var(--muted); display: block; }
+
+/* timer */
+.numeral { font-family: var(--serif); font-weight: 700; font-size: clamp(4.2rem, 24vw, 6.5rem); line-height: 1; text-align: center; font-variant-numeric: tabular-nums; margin-top: 0.25rem; }
+.unit { text-align: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.7rem; }
+.track { position: relative; height: 26px; background: #120B08; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+.track .band { position: absolute; top: 0; bottom: 0; left: 55.5556%; width: 11.1111%; background: var(--copper-d); opacity: 0.75; }
+.track .over { position: absolute; top: 0; bottom: 0; left: 80%; width: 2px; background: var(--danger); }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent); border-radius: 13px 0 0 13px; }
+.ticks { position: relative; height: 1.2rem; font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+.ticks span { position: absolute; transform: translateX(-50%); }
+.ticks span:first-child { transform: none; }
+.ticks span:last-child { transform: translateX(-100%); }
+.tstatus { text-align: center; font-weight: 700; min-height: 1.5rem; margin-top: 0.4rem; }
+.result { border-color: var(--copper-d); }
+.bignum { font-family: var(--serif); font-size: 2rem; font-weight: 700; }
+
+/* fields */
+.field { display: block; margin-bottom: 0.8rem; }
+.field > span.lbl { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.25rem; }
+.tag { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--copper); font-weight: 700; }
+input[type=text], input[type=number], select, textarea {
+  width: 100%; min-height: 48px; padding: 0.55rem 0.8rem; border-radius: 12px;
+  background: #120B08; border: 1px solid var(--line); color: var(--crema); font-size: 1.05rem;
+}
+textarea { min-height: 80px; resize: vertical; }
+input.computed { border-color: var(--copper-d); background: #2A1A10; color: var(--copper); font-weight: 700; }
+.ratiorow { display: flex; align-items: center; gap: 0.5rem; }
+.ratiorow .pre { font-family: var(--serif); font-size: 1.3rem; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.stars { display: flex; gap: 0.25rem; }
+.starbtn { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: #120B08; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
+.starbtn svg { width: 1.5rem; height: 1.5rem; }
+.starbtn[aria-pressed="true"] { color: var(--copper); border-color: var(--copper-d); }
+.starbtn[aria-pressed="true"] svg { fill: var(--copper); }
+
+/* drinks */
+.drink { display: block; }
+.drink h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.35rem; }
+.drink .cup { font-family: var(--sans); font-size: 0.85rem; color: var(--copper); font-weight: 700; }
+.drink ul { margin: 0; padding-left: 1.1rem; color: var(--crema); }
+.drink li { margin: 0.1rem 0; }
+.drink .first { color: var(--copper); font-weight: 700; }
+
+/* milk gauge */
+.gauge { position: relative; height: 28px; border-radius: 14px; background: #120B08; border: 1px solid var(--line); overflow: hidden; margin: 0.5rem 0 0.2rem; }
+.gauge .zone { position: absolute; top: 0; bottom: 0; background: var(--copper-d); opacity: 0.85; }
+.gauge .stop { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--danger); }
+
+/* fix list */
+.fixes { list-style: none; counter-reset: fx; margin: 0; padding: 0; }
+.fixes li { counter-increment: fx; display: flex; gap: 0.7rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.fixes li:first-child { border-top: 0; }
+.fixes li::before { content: counter(fx); flex: none; width: 28px; height: 28px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.fixes .kind { display: block; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--copper); font-weight: 700; }
+
+/* journal */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-bottom: 0.6rem; }
+.stat { background: #120B08; border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem 0.7rem; }
+.stat b { display: block; font-family: var(--serif); font-size: 1.3rem; }
+.stat span { font-size: 0.75rem; color: var(--muted); }
+.entry .head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+.entry .when { font-size: 0.8rem; color: var(--muted); }
+.entry .rate { color: var(--copper); font-weight: 700; }
+.entry .delbtn { margin-top: 0.6rem; min-height: 44px; }
+
+/* tab bar */
+nav.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: flex; background: #140D09; border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+nav.tabs button {
+  flex: 1; min-height: 56px; min-width: 44px; background: none; border: 0; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; font-size: 0.7rem; font-weight: 500;
+}
+nav.tabs button[aria-current="page"] { color: var(--accent-t); font-weight: 700; }
+nav.tabs button[aria-current="page"] .ico { transform: translateY(-1px); }
+
+footer.bottom { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 0 1rem calc(6rem + env(safe-area-inset-bottom)); margin-top: -4.5rem; }
+
+/* overlays */
+.overlay { position: fixed; inset: 0; z-index: 50; background: #0F0805; overflow-y: auto; display: flex; align-items: flex-start; justify-content: center; padding: calc(1rem + env(safe-area-inset-top)) 1rem 2rem; }
+.overlay[hidden] { display: none; }
+.sheet { width: 100%; max-width: 34rem; }
+.mcard {
+  display: block; width: 100%; text-align: left; margin-bottom: 0.7rem; padding: 1rem; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--bg2); min-height: 64px;
+}
+.mcard[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.mcard b { display: block; font-family: var(--serif); font-size: 1.2rem; }
+.mcard span { color: var(--muted); font-size: 0.9rem; }
+.modalhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.seg { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.seg:last-child { border-bottom: 0; }
+.toggle { display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: 1rem; }
+.status { font-size: 0.85rem; min-height: 1.3rem; color: var(--copper); margin-top: 0.4rem; }
+
+@media (min-width: 700px) {
+  main { padding-top: 1.5rem; }
+  .numeral { font-size: 6.5rem; }
+  nav.tabs { left: 50%; right: auto; width: 40rem; transform: translateX(-50%); border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-radius: 16px 16px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brandwrap">
+    <a class="backlink" href="https://augustineiacopelli.github.io/appaday/">&larr; AppADay portfolio</a>
+    <div class="brand"><span class="ico" id="brandIco"></span><span>Pull Point</span></div>
+  </div>
+  <button class="chip" id="machineChip" type="button" aria-label="Change machine"><span id="chipText">Machine</span></button>
+  <button class="iconbtn" id="gearBtn" type="button" aria-label="Settings"></button>
+</header>
+
+<main id="main">
+  <section class="panel" id="p-shot" aria-labelledby="h-shot"></section>
+  <section class="panel" id="p-calc" aria-labelledby="h-calc" hidden></section>
+  <section class="panel" id="p-drinks" aria-labelledby="h-drinks" hidden></section>
+  <section class="panel" id="p-milk" aria-labelledby="h-milk" hidden></section>
+  <section class="panel" id="p-fix" aria-labelledby="h-fix" hidden></section>
+  <section class="panel" id="p-journal" aria-labelledby="h-journal" hidden></section>
+</main>
+
+<footer class="bottom">
+  <a href="https://augustineiacopelli.github.io/appaday/">AppADay portfolio</a> &middot; Day 208 &middot; Pull Point
+</footer>
+
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+
+<div class="overlay" id="machineOverlay" role="dialog" aria-modal="true" aria-labelledby="mo-h" hidden></div>
+<div class="overlay" id="modal" role="dialog" aria-modal="true" hidden></div>
+
+<script>
+/* CALC-START */
+var PullCalc = (function () {
+  'use strict';
+
+  var G_PER_OZ = 28.3495;
+  var ML_PER_FLOZ = 29.5735;
+
+  var PRESETS = Object.freeze({ ristretto: 1.5, espresso: 2, lungo: 3 });
+  var CUPS = Object.freeze({ small: 0.75, medium: 1, large: 1.33 });
+  var LEVER_ORDER = Object.freeze(['grind', 'dose', 'yield', 'temp', 'tamp', 'ramp', 'other']);
+  var MACHINE_IDS = Object.freeze(['lever', 'semi', 'super', 'pod']);
+  var SYMPTOM_IDS = Object.freeze(['sour', 'bitter', 'watery', 'fast', 'slow', 'channeling']);
+
+  function isPos(n) { return typeof n === 'number' && isFinite(n) && n > 0; }
+  function r2(n) { return Math.round(n * 100) / 100; }
+
+  /* Solve the one missing value of dose (g), yield (g) and ratio (yield per 1 of dose). */
+  function solveRatio(v) {
+    v = v || {};
+    var d = isPos(v.dose) ? v.dose : null;
+    var y = isPos(v.yield) ? v.yield : null;
+    var r = isPos(v.ratio) ? v.ratio : null;
+    var missing = (d === null ? 1 : 0) + (y === null ? 1 : 0) + (r === null ? 1 : 0);
+    var solved = null;
+    if (missing > 1) { return null; }
+    if (missing === 0) { r = y / d; solved = 'ratio'; }
+    else if (r === null) { r = y / d; solved = 'ratio'; }
+    else if (y === null) { y = d * r; solved = 'yield'; }
+    else { d = y / r; solved = 'dose'; }
+    return { dose: r2(d), yield: r2(y), ratio: r2(r), solved: solved };
+  }
+
+  function presetYield(name, dose) {
+    if (!Object.prototype.hasOwnProperty.call(PRESETS, name) || !isPos(dose)) { return null; }
+    return r2(dose * PRESETS[name]);
+  }
+
+  function gToOz(g) { return g / G_PER_OZ; }
+  function ozToG(oz) { return oz * G_PER_OZ; }
+  function mlToFlOz(ml) { return ml / ML_PER_FLOZ; }
+  function flOzToMl(fl) { return fl * ML_PER_FLOZ; }
+  function cToF(c) { return c * 9 / 5 + 32; }
+  function fToC(f) { return (f - 32) * 5 / 9; }
+
+  /* Drink library: liquid amounts are at the base cup, in ml unless the unit says g. */
+  function L(name, amount, unit, note) { return Object.freeze({ name: name, amount: amount, unit: unit || 'ml', note: note || '' }); }
+  function D(id, name, shots, liquids, foam, foamMl, cup) {
+    return Object.freeze({ id: id, name: name, shots: shots, liquids: Object.freeze(liquids), foam: foam, foamMl: foamMl, cup: cup });
+  }
+  var DRINKS = Object.freeze([
+    D('espresso', 'Espresso', 1, [], 'none', 0, 60),
+    D('doppio', 'Doppio', 2, [], 'none', 0, 90),
+    D('americano', 'Americano', 2, [L('hot water', 120)], 'none', 0, 240),
+    D('longblack', 'Long black', 2, [L('hot water', 100, 'ml', 'poured first')], 'none', 0, 180),
+    D('macchiato', 'Macchiato', 1, [], 'dollop', 15, 90),
+    D('cortado', 'Cortado', 2, [L('milk', 60)], 'light', 0, 120),
+    D('flatwhite', 'Flat white', 2, [L('milk', 120)], 'thin microfoam', 0, 180),
+    D('cappuccino', 'Cappuccino', 2, [L('milk', 90)], 'thick', 0, 180),
+    D('latte', 'Latte', 2, [L('milk', 180)], 'light', 0, 300),
+    D('mocha', 'Mocha', 2, [L('milk', 150), L('chocolate', 20)], 'light', 0, 300),
+    D('affogato', 'Affogato', 1, [L('gelato scoop', 60, 'g')], 'none', 0, 150),
+    D('redeye', 'Red eye', 2, [L('drip coffee', 240)], 'none', 0, 360)
+  ]);
+
+  /* Cup scale applies to every liquid, the foam amount and the cup. Shots floor at 1. */
+  function scaleDrink(drink, size) {
+    if (!drink || !Object.prototype.hasOwnProperty.call(CUPS, size)) { return null; }
+    var s = CUPS[size];
+    var liquids = [];
+    for (var i = 0; i < drink.liquids.length; i++) {
+      var q = drink.liquids[i];
+      liquids.push({ name: q.name, amount: Math.round(q.amount * s), unit: q.unit, note: q.note });
+    }
+    return {
+      id: drink.id, name: drink.name, size: size, scale: s,
+      shots: Math.max(1, Math.round(drink.shots * s)),
+      liquids: liquids,
+      foam: drink.foam,
+      foamMl: Math.round(drink.foamMl * s),
+      cup: Math.round(drink.cup * s)
+    };
+  }
+
+  /* Fix library. lever is the ranking group, kind is what the machine exposes.
+     Tokens: {g:0.5} grams (or oz), {c:1,2} temperature change in C (or F). */
+  function F(id, kind, lever, text) { return Object.freeze({ id: id, kind: kind, lever: lever, text: text }); }
+
+  var SEMI = {
+    sour: [
+      F('grind-finer', 'grind', 'grind', 'Grind finer to slow the flow and extract more.'),
+      F('yield-up', 'yield', 'yield', 'Raise the yield toward 1 to 2.2.'),
+      F('temp-up', 'temp', 'temp', 'Raise the temperature {c:1,2}.'),
+      F('dose-up', 'dose', 'dose', 'Add {g:0.5} to the dose.'),
+      F('tamp-level', 'tamp', 'tamp', 'Tamp level so water cannot rush down one side.')
+    ],
+    bitter: [
+      F('grind-coarser', 'grind', 'grind', 'Grind coarser to extract less.'),
+      F('yield-down', 'yield', 'yield', 'Cut the yield toward 1 to 1.8.'),
+      F('temp-down', 'temp', 'temp', 'Lower the temperature {c:1,2}.'),
+      F('dose-down', 'dose', 'dose', 'Trim the dose by {g:0.5}.')
+    ],
+    watery: [
+      F('dose-up', 'dose', 'dose', 'Add {g:0.5,1} to the dose for more body.'),
+      F('grind-finer', 'grind', 'grind', 'Grind finer.'),
+      F('yield-down', 'yield', 'yield', 'Cut the yield so the shot stops sooner.'),
+      F('fresh-beans', 'beans', 'other', 'Check bean freshness. Stale beans taste thin at any setting.')
+    ],
+    fast: [
+      F('grind-finer', 'grind', 'grind', 'Grind finer to bring the shot past 20 seconds.'),
+      F('dose-up', 'dose', 'dose', 'Add to the dose so the puck resists more.'),
+      F('tamp-firm', 'tamp', 'tamp', 'Tamp level and firm.')
+    ],
+    slow: [
+      F('grind-coarser', 'grind', 'grind', 'Grind coarser to bring the shot under 35 seconds.'),
+      F('dose-down', 'dose', 'dose', 'Trim the dose a little.'),
+      F('distribution', 'prep', 'tamp', 'Check puck distribution. Clumps choke the flow.')
+    ],
+    channeling: [
+      F('wdt', 'prep', 'tamp', 'Distribute with a needle or WDT tool before tamping.'),
+      F('tamp-level', 'tamp', 'tamp', 'Tamp level.'),
+      F('basket', 'basket', 'other', 'Check the basket for dents, a worn rim or clogged holes.'),
+      F('dose-down', 'dose', 'dose', 'Trim the dose so the puck does not touch the screen.'),
+      F('grind-spurt', 'grind', 'grind', 'If the stream spurts, grind slightly coarser.')
+    ]
+  };
+
+  /* Lever machines swap the temperature dial for temperature surfing and add the pressure ramp. */
+  var SURF = {
+    'temp-up': F('surf-hotter', 'surf', 'temp', 'Surf hotter: pull sooner after heating, with less waiting between pulls.'),
+    'temp-down': F('surf-cooler', 'surf', 'temp', 'Surf cooler: wait longer between pulls before you lock in.')
+  };
+  var RAMP = {
+    sour: F('ramp-sooner', 'ramp', 'ramp', 'Bring the pressure ramp up sooner and hold it through the middle.'),
+    bitter: F('ramp-ease', 'ramp', 'ramp', 'Ease the pressure down toward the end of the pull.'),
+    watery: F('preinfuse-longer', 'ramp', 'ramp', 'Lengthen the pre-infusion so the whole puck is wet.'),
+    fast: F('ramp-slower', 'ramp', 'ramp', 'Bring the pressure up more slowly.'),
+    slow: F('ramp-lower', 'ramp', 'ramp', 'Lower the peak pressure of the ramp.'),
+    channeling: F('ramp-gentle', 'ramp', 'ramp', 'Pre-infuse longer and bring the pressure up gently.')
+  };
+
+  function leverList(sym) {
+    var out = [];
+    var src = SEMI[sym];
+    for (var i = 0; i < src.length; i++) { out.push(SURF[src[i].id] || src[i]); }
+    out.push(RAMP[sym]);
+    return out;
+  }
+
+  var SUPER = {
+    sour: [F('grind-finer', 'grind', 'grind', 'Turn the grind dial one step finer.'), F('strength-up', 'strength', 'dose', 'Choose a stronger setting.'), F('water-more', 'water', 'yield', 'Raise the water volume a notch.')],
+    bitter: [F('grind-coarser', 'grind', 'grind', 'Turn the grind dial one step coarser.'), F('strength-down', 'strength', 'dose', 'Choose a milder setting.'), F('water-less', 'water', 'yield', 'Lower the water volume a notch.')],
+    watery: [F('strength-up', 'strength', 'dose', 'Choose a stronger setting.'), F('grind-finer', 'grind', 'grind', 'Turn the grind dial one step finer.'), F('water-less', 'water', 'yield', 'Lower the water volume a notch.')],
+    fast: [F('grind-finer', 'grind', 'grind', 'Turn the grind dial finer, one step at a time.'), F('strength-up', 'strength', 'dose', 'Choose a stronger setting.')],
+    slow: [F('grind-coarser', 'grind', 'grind', 'Turn the grind dial coarser, one step at a time.'), F('strength-down', 'strength', 'dose', 'Choose a milder setting.')],
+    channeling: [F('strength-down', 'strength', 'dose', 'Choose a milder setting.'), F('grind-coarser', 'grind', 'grind', 'Turn the grind dial slightly coarser.')]
+  };
+
+  var POD = {
+    sour: [F('descale', 'descale', 'other', 'Descale the machine. Scale lowers the water temperature.'), F('water-more', 'water', 'yield', 'Choose a larger cup size button.'), F('capsule-stronger', 'capsule', 'dose', 'Try a stronger, darker capsule.')],
+    bitter: [F('water-less', 'water', 'yield', 'Choose a smaller cup size button.'), F('capsule-milder', 'capsule', 'dose', 'Try a milder, lighter capsule.')],
+    watery: [F('water-less', 'water', 'yield', 'Choose a smaller cup size button.'), F('capsule-stronger', 'capsule', 'dose', 'Try a stronger, darker capsule.')],
+    fast: [F('capsule-fresh', 'capsule', 'other', 'Try a fresh capsule from a different box.'), F('capsule-stronger', 'capsule', 'dose', 'Try a stronger, darker capsule.')],
+    slow: [F('descale', 'descale', 'other', 'Descale the machine. Scale can clog the needle and slow the flow.'), F('capsule-check', 'capsule', 'dose', 'Try a different capsule and check the first one is not swollen.')],
+    channeling: [F('descale', 'descale', 'other', 'Descale the machine to clear the needle and the lines.'), F('capsule-check', 'capsule', 'dose', 'Replace the capsule and make sure it sits flat in the holder.')]
+  };
+
+  function listFor(symptom, machine) {
+    if (!Object.prototype.hasOwnProperty.call(SEMI, symptom)) { return null; }
+    if (machine === 'semi') { return SEMI[symptom]; }
+    if (machine === 'lever') { return leverList(symptom); }
+    if (machine === 'super') { return SUPER[symptom]; }
+    if (machine === 'pod') { return POD[symptom]; }
+    return null;
+  }
+
+  /* Ranked fixes: grind, dose, yield, temperature, tamp, then the lever ramp, then everything else. */
+  function rankFixes(symptom, machine) {
+    var list = listFor(symptom, machine);
+    if (!list) { return []; }
+    var rows = [];
+    for (var i = 0; i < list.length; i++) { rows.push({ f: list[i], i: i, rank: LEVER_ORDER.indexOf(list[i].lever) }); }
+    rows.sort(function (a, b) { return a.rank - b.rank || a.i - b.i; });
+    var out = [];
+    for (var j = 0; j < rows.length; j++) {
+      var f = rows[j].f;
+      out.push({ id: f.id, kind: f.kind, lever: f.lever, text: f.text });
+    }
+    return out;
+  }
+
+  function trimNum(n, d) { return String(parseFloat(n.toFixed(d))); }
+
+  /* Fill {g:..} and {c:..} tokens in a fix text for the chosen units. */
+  function fmtTokens(text, units, tempUnit) {
+    return String(text).replace(/\{([gc]):([0-9.,]+)\}/g, function (m, kind, nums) {
+      var parts = nums.split(',').map(parseFloat);
+      var out;
+      if (kind === 'g') {
+        if (units === 'imperial') { out = parts.map(function (n) { return trimNum(gToOz(n), 2); }).join(' to ') + ' oz'; }
+        else { out = parts.map(function (n) { return trimNum(n, 2); }).join(' to ') + ' g'; }
+      } else if (tempUnit === 'F') {
+        out = parts.map(function (n) { return trimNum(n * 1.8, 1); }).join(' to ') + ' \u00B0F';
+      } else {
+        out = parts.map(function (n) { return trimNum(n, 1); }).join(' to ') + ' \u00B0C';
+      }
+      return out;
+    });
+  }
+
+  return Object.freeze({
+    PRESETS: PRESETS, CUPS: CUPS, DRINKS: DRINKS, LEVER_ORDER: LEVER_ORDER,
+    MACHINE_IDS: MACHINE_IDS, SYMPTOM_IDS: SYMPTOM_IDS,
+    solveRatio: solveRatio, presetYield: presetYield,
+    gToOz: gToOz, ozToG: ozToG, mlToFlOz: mlToFlOz, flOzToMl: flOzToMl, cToF: cToF, fToC: fToC,
+    scaleDrink: scaleDrink, rankFixes: rankFixes, fmtTokens: fmtTokens
+  });
+})();
+/* CALC-END */
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'appaday-208-pullpoint';
+  var VERSION = 1;
+  var C = PullCalc;
+
+  /* ---------- data tables ---------- */
+  var MACHINES = {
+    lever: { name: 'Manual lever', short: 'Lever', blurb: 'Spring or hand lever. You control the pre-infusion and the pressure ramp.', band: true, milk: 'wand', drinks: 'Steam milk on the wand while the shot pulls, or right after.' },
+    semi: { name: 'Semiautomatic', short: 'Semi', blurb: 'Pump machine with a portafilter. You grind, dose, tamp and stop the shot.', band: true, milk: 'wand', drinks: 'Pull the shot first, then steam the milk on the wand.' },
+    super: { name: 'Superautomatic', short: 'Super', blurb: 'Bean to cup. It grinds, tamps and brews at the touch of a button.', band: false, milk: 'carafe', drinks: 'Pick the drink button or run espresso and milk separately from the carafe.' },
+    pod: { name: 'Pod or capsule', short: 'Pod', blurb: 'Capsule machine. Pick a capsule and a cup size button.', band: false, milk: 'frother', drinks: 'Pick the capsule and cup size button, then froth milk by hand if the drink needs it.' }
+  };
+
+  var TABS = [
+    { id: 'shot', label: 'Shot', icon: 'timer' },
+    { id: 'calc', label: 'Calc', icon: 'calc' },
+    { id: 'drinks', label: 'Drinks', icon: 'coffee' },
+    { id: 'milk', label: 'Milk', icon: 'milk' },
+    { id: 'fix', label: 'Fix', icon: 'wrench' },
+    { id: 'journal', label: 'Journal', icon: 'book' }
+  ];
+
+  var ICONS = {
+    timer: '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+    calc: '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+    coffee: '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+    milk: '<path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2"/><path d="M7 15a6.472 6.472 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>',
+    book: '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+    gear: '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>',
+    close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>'
+  };
+
+  var STEPS = {
+    lever: [
+      ['Preheat the group and the cup', 'Let the group come up to temperature and warm the cup with hot water.'],
+      ['Purge the group', 'Flush a little water to clear grounds and settle the temperature.'],
+      ['Dose the basket', 'Grind fresh and weigh the dose into the basket.'],
+      ['Tamp', 'Level the bed, then tamp straight and firm.'],
+      ['Lock in', 'Lock the portafilter in and start without delay.'],
+      ['Pre-infuse', 'Raise the lever gently so the puck wets evenly before full pressure.'],
+      ['Pull with a manual pressure ramp', 'Bring the pressure up smoothly, hold it, then ease off near the end.']
+    ],
+    semi: [
+      ['Preheat', 'Warm up the machine for 15 to 20 minutes so the group and portafilter are hot.'],
+      ['Purge', 'Run a short flush through the group to clear grounds and settle the temperature.'],
+      ['Dose', 'Grind fresh and weigh the dose into the basket.'],
+      ['Tamp', 'Level the bed, then tamp straight and firm.'],
+      ['Lock in', 'Lock the portafilter in and start the pump right away.'],
+      ['Pull', 'Start the timer with the pump. Stop the shot at your target yield.']
+    ],
+    super: [
+      ['Check the hopper', 'Enough fresh beans, and the water tank is full.'],
+      ['Rinse cycle', 'Run the rinse cycle so the first cup is not cold or stale.'],
+      ['Choose the strength', 'Set the strength and cup size for this drink.'],
+      ['Warm the cup', 'Rinse the cup with hot water.'],
+      ['Brew', 'Press brew. The timer shows elapsed time only.']
+    ],
+    pod: [
+      ['Warm up water run', 'Run a cup of plain water through the machine to heat the lines.'],
+      ['Capsule in', 'Drop the capsule in and close the lever firmly.'],
+      ['Cup size button', 'Choose the cup size that matches the drink.'],
+      ['Brew', 'Press brew. The timer shows elapsed time only.']
+    ]
+  };
+
+  var MILK = {
+    wand: [
+      ['Purge the wand', 'Open the valve briefly to blow out any water.'],
+      ['Tip just under the surface', 'Keep the tip a little below the milk surface, off center.'],
+      ['Stretch for 3 to 5 seconds', 'Let in a little air until the pitcher feels slightly warm and the milk grows.'],
+      ['Lower into a whirlpool', 'Drop the tip deeper and spin the milk into a smooth whirlpool.'],
+      ['Stop when the pitcher is too hot to hold', 'Shut it off once you cannot hold the pitcher for more than a second.']
+    ],
+    carafe: [
+      ['Fill the carafe between the lines', 'Use cold milk and stay between the minimum and maximum marks.'],
+      ['Pick the milk or foam setting', 'Choose milk for a latte, foam for a cappuccino.'],
+      ['Run the clean cycle after', 'Clean the milk lines straight away so they do not sour or clog.']
+    ],
+    frother: [
+      ['Handheld frother', 'Froth cold or warmed milk in a tall jug until it doubles.'],
+      ['Jar shake', 'Fill a jar one third, close it tight and shake hard for 30 seconds.'],
+      ['Microwave then froth', 'Microwave 30 to 45 seconds, then froth. Watch the temperature.']
+    ]
+  };
+
+  var SYMPTOMS = [
+    { id: 'sour', label: 'Sour', blurb: 'Sharp, thin and tart. The shot is under extracted.' },
+    { id: 'bitter', label: 'Bitter', blurb: 'Harsh, dry and ashy. The shot is over extracted.' },
+    { id: 'watery', label: 'Watery', blurb: 'Weak, thin body with little finish.' },
+    { id: 'fast', label: 'Too fast', blurb: 'Under 20 seconds. Not enough resistance.' },
+    { id: 'slow', label: 'Too slow', blurb: 'Over 35 seconds. Too much resistance.' },
+    { id: 'channeling', label: 'Channeling', blurb: 'Spurting, uneven or pale patches in the stream.' }
+  ];
+
+  /* ---------- state ---------- */
+  function defaults() {
+    return {
+      version: VERSION,
+      machine: null,
+      settings: { units: 'metric', temp: 'C', sound: true, haptics: true, cup: 'medium' },
+      calc: { dose: 18, yield: 36, ratio: 2, order: ['dose', 'yield'] },
+      journal: []
+    };
+  }
+  var state = defaults();
+  var ui = { tab: 'shot', symptom: 'sour', draft: { dose: null, yield: null, time: '', grind: '', beans: '', rating: 0, notes: '' }, checks: {}, result: null };
+
+  function num(v) { var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : null; }
+  function str(v, max) { return typeof v === 'string' ? v.slice(0, max) : ''; }
+
+  function cleanEntry(e) {
+    if (!e || typeof e !== 'object') { return null; }
+    var id = typeof e.id === 'string' && e.id ? e.id.slice(0, 40) : null;
+    var ts = num(e.ts);
+    if (!id || !ts) { return null; }
+    var dose = num(e.dose), yld = num(e.yield), time = num(e.time), rating = num(e.rating);
+    return {
+      id: id, ts: ts, date: str(e.date, 10),
+      machine: MACHINES[e.machine] ? e.machine : 'semi',
+      dose: dose > 0 ? dose : null, yield: yld > 0 ? yld : null, time: time > 0 ? time : null,
+      grind: str(e.grind, 40), beans: str(e.beans, 60),
+      rating: rating >= 1 && rating <= 5 ? Math.round(rating) : 0,
+      notes: str(e.notes, 500)
+    };
+  }
+
+  function normalize(src) {
+    var s = defaults();
+    if (!src || typeof src !== 'object') { return s; }
+    if (MACHINES[src.machine]) { s.machine = src.machine; }
+    var st = src.settings || {};
+    if (st.units === 'imperial') { s.settings.units = 'imperial'; }
+    if (st.temp === 'F') { s.settings.temp = 'F'; }
+    if (st.sound === false) { s.settings.sound = false; }
+    if (st.haptics === false) { s.settings.haptics = false; }
+    if (C.CUPS[st.cup]) { s.settings.cup = st.cup; }
+    var c = src.calc || {};
+    var d = num(c.dose), y = num(c.yield), r = num(c.ratio);
+    if (d > 0 && y > 0 && r > 0) {
+      s.calc.dose = d; s.calc.yield = y; s.calc.ratio = r;
+      if (Array.isArray(c.order) && c.order.length === 2 && c.order[0] !== c.order[1] &&
+          ['dose', 'yield', 'ratio'].indexOf(c.order[0]) >= 0 && ['dose', 'yield', 'ratio'].indexOf(c.order[1]) >= 0) { s.calc.order = [c.order[0], c.order[1]]; }
+    }
+    if (Array.isArray(src.journal)) {
+      for (var i = 0; i < src.journal.length && i < 2000; i++) {
+        var e = cleanEntry(src.journal[i]);
+        if (e) { s.journal.push(e); }
+      }
+    }
+    return s;
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { state = normalize(JSON.parse(raw)); }
+    } catch (err) { state = defaults(); }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) { /* storage unavailable */ }
+  }
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, props, kids) {
+    var n = document.createElement(tag);
+    if (props) {
+      for (var k in props) {
+        if (!Object.prototype.hasOwnProperty.call(props, k)) { continue; }
+        var v = props[k];
+        if (k === 'class') { n.className = v; }
+        else if (k === 'text') { n.textContent = v; }
+        else if (k === 'on') { for (var ev in v) { if (Object.prototype.hasOwnProperty.call(v, ev)) { n.addEventListener(ev, v[ev]); } } }
+        else if (v !== null && v !== undefined && v !== false) { n.setAttribute(k, v === true ? '' : v); }
+      }
+    }
+    if (kids) {
+      for (var i = 0; i < kids.length; i++) {
+        var kid = kids[i];
+        if (kid === null || kid === undefined || kid === false) { continue; }
+        n.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid);
+      }
+    }
+    return n;
+  }
+  function clear(n) { while (n.firstChild) { n.removeChild(n.firstChild); } }
+  function icon(name) {
+    var s = el('span', { class: 'ico', 'aria-hidden': 'true' });
+    s.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>';
+    return s;
+  }
+  function trim(n, d) { return String(parseFloat(n.toFixed(d))); }
+  function imperial() { return state.settings.units === 'imperial'; }
+  function wUnit() { return imperial() ? 'oz' : 'g'; }
+  function wShow(g) { return imperial() ? trim(C.gToOz(g), 2) : trim(g, 1); }
+  function wParse(txt) {
+    var v = parseFloat(String(txt).replace(',', '.'));
+    if (!(v > 0)) { return null; }
+    return imperial() ? C.ozToG(v) : v;
+  }
+  function volText(ml) { return imperial() ? trim(C.mlToFlOz(ml), 1) + ' fl oz' : ml + ' ml'; }
+  function amtText(a) {
+    if (a.unit === 'g') { return imperial() ? trim(C.gToOz(a.amount), 1) + ' oz' : a.amount + ' g'; }
+    return volText(a.amount);
+  }
+  function tempText(c) { return state.settings.temp === 'F' ? Math.round(C.cToF(c)) + ' \u00B0F' : c + ' \u00B0C'; }
+  function machine() { return MACHINES[state.machine] || MACHINES.semi; }
+  function mid() { return MACHINES[state.machine] ? state.machine : 'semi'; }
+
+  /* ---------- tabs ---------- */
+  function renderTabs() {
+    var nav = $('tabs');
+    clear(nav);
+    TABS.forEach(function (t) {
+      var b = el('button', { type: 'button', 'aria-label': t.label, on: { click: function () { showTab(t.id); } } }, [icon(t.icon), el('span', { text: t.label })]);
+      if (ui.tab === t.id) { b.setAttribute('aria-current', 'page'); }
+      nav.appendChild(b);
+    });
+  }
+  function showTab(id) {
+    ui.tab = id;
+    TABS.forEach(function (t) { $('p-' + t.id).hidden = t.id !== id; });
+    renderTabs();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- header ---------- */
+  function renderHeader() {
+    $('chipText').textContent = state.machine ? machine().short : 'Machine';
+    $('machineChip').setAttribute('aria-label', 'Machine: ' + (state.machine ? machine().name : 'not chosen') + '. Change machine');
+  }
+
+  /* ---------- machine overlay ---------- */
+  function openMachine(closable) {
+    var o = $('machineOverlay');
+    clear(o);
+    var sheet = el('div', { class: 'sheet' });
+    var head = el('div', { class: 'modalhead' }, [el('h2', { id: 'mo-h', text: 'Which machine do you use?' })]);
+    if (closable) { head.appendChild(el('button', { class: 'iconbtn', type: 'button', 'aria-label': 'Close', on: { click: closeMachine } }, [icon('close')])); }
+    sheet.appendChild(head);
+    sheet.appendChild(el('p', { class: 'lead', text: 'Every tab adapts to your machine. You can change it any time from the chip at the top.' }));
+    Object.keys(MACHINES).forEach(function (k) {
+      var m = MACHINES[k];
+      sheet.appendChild(el('button', { class: 'mcard', type: 'button', 'aria-pressed': state.machine === k ? 'true' : 'false', on: { click: function () { chooseMachine(k); } } },
+        [el('b', { text: m.name }), el('span', { text: m.blurb })]));
+    });
+    o.appendChild(sheet);
+    o.hidden = false;
+    var first = o.querySelector('button');
+    if (first) { first.focus(); }
+  }
+  function closeMachine() { $('machineOverlay').hidden = true; }
+  function chooseMachine(k) {
+    stopTimer(true);
+    state.machine = k;
+    ui.result = null;
+    save();
+    closeMachine();
+    render();
+  }
+
+  /* ---------- shot tab ---------- */
+  var timer = { run: false, start: 0, el: 0, raf: 0, cue: [false, false, false], lock: null, ctx: null };
+
+  function checksFor() {
+    var m = mid();
+    var n = STEPS[m].length;
+    if (!ui.checks[m] || ui.checks[m].length !== n) { ui.checks[m] = []; for (var i = 0; i < n; i++) { ui.checks[m].push(false); } }
+    return ui.checks[m];
+  }
+  function allChecked() { return checksFor().every(function (v) { return v; }); }
+
+  function renderShot() {
+    if (timer.run) { return; }
+    var p = $('p-shot');
+    clear(p);
+    var m = machine();
+    var band = m.band;
+    p.appendChild(el('h2', { id: 'h-shot', text: 'Guided shot' }));
+    p.appendChild(el('p', { class: 'lead', text: m.name + '. Tap each step as you finish it. Start unlocks when all are checked.' }));
+
+    var cs = checksFor();
+    var ol = el('ul', { class: 'steps' });
+    STEPS[mid()].forEach(function (s, i) {
+      var b = el('button', { type: 'button', class: 'step', role: 'checkbox', 'aria-checked': cs[i] ? 'true' : 'false', on: { click: function () { toggleStep(i, b); } } },
+        [el('span', { class: 'box', text: '\u2713', 'aria-hidden': 'true' }), el('span', {}, [el('span', { class: 'stitle', text: s[0] }), el('span', { class: 'sdesc', text: s[1] })])]);
+      ol.appendChild(el('li', {}, [b]));
+    });
+    p.appendChild(el('div', { class: 'card' }, [ol, el('div', { class: 'btnrow' }, [el('button', { class: 'btn', type: 'button', text: 'Reset checklist', on: { click: resetChecks } })])]));
+
+    var recipe = 'Recipe: ' + wShow(state.calc.dose) + ' ' + wUnit() + ' in, ' + wShow(state.calc.yield) + ' ' + wUnit() + ' out, ratio 1 to ' + trim(state.calc.ratio, 2) + '.';
+    var tc = el('div', { class: 'card' });
+    tc.appendChild(el('div', { class: 'numeral', id: 'tnum', text: '0.0', role: 'timer', 'aria-label': 'Elapsed seconds' }));
+    tc.appendChild(el('div', { class: 'unit', text: 'seconds' }));
+    if (band) {
+      var track = el('div', { class: 'track', 'aria-hidden': 'true' }, [el('div', { class: 'band' }), el('div', { class: 'over' }), el('div', { class: 'fill', id: 'tfill' })]);
+      tc.appendChild(track);
+      var ticks = el('div', { class: 'ticks', 'aria-hidden': 'true' });
+      [[0, '0'], [15, '15'], [25, '25'], [30, '30'], [36, '36'], [45, '45']].forEach(function (t) {
+        ticks.appendChild(el('span', { style: 'left:' + (t[0] / 45 * 100) + '%', text: t[1] }));
+      });
+      tc.appendChild(ticks);
+      tc.appendChild(el('p', { class: 'note', text: 'Aim for the shaded band, 25 to 30 seconds. Cues sound at 25 s, at 30 s, and at a 36 s overrun warning. ' + recipe }));
+    } else {
+      tc.appendChild(el('p', { class: 'note', text: 'Your machine controls the brew time, so there is no target band. This shows elapsed time only, for your journal. ' + recipe }));
+    }
+    tc.appendChild(el('div', { class: 'tstatus', id: 'tstatus', 'aria-live': 'polite', text: '' }));
+    var sb = el('button', { class: 'btn primary', id: 'tbtn', type: 'button', text: 'Start', on: { click: onTimerBtn } });
+    tc.appendChild(el('div', { class: 'btnrow' }, [sb]));
+    p.appendChild(tc);
+
+    var rc = el('div', { id: 'resultBox' });
+    p.appendChild(rc);
+    syncStart();
+    renderResult();
+    updateTimerUI();
+  }
+
+  function toggleStep(i, btn) {
+    var cs = checksFor();
+    cs[i] = !cs[i];
+    btn.setAttribute('aria-checked', cs[i] ? 'true' : 'false');
+    syncStart();
+  }
+  function resetChecks() {
+    var cs = checksFor();
+    for (var i = 0; i < cs.length; i++) { cs[i] = false; }
+    renderShot();
+  }
+  function syncStart() {
+    var b = $('tbtn');
+    if (!b || timer.run) { return; }
+    var ok = allChecked();
+    b.setAttribute('aria-disabled', ok ? 'false' : 'true');
+    var st = $('tstatus');
+    if (st) { st.textContent = ok ? 'Ready.' : 'Check every step to unlock Start.'; }
+  }
+
+  function onTimerBtn() {
+    if (timer.run) { stopTimer(false); return; }
+    if (!allChecked()) { var st = $('tstatus'); if (st) { st.textContent = 'Check every step to unlock Start.'; } return; }
+    startTimer();
+  }
+
+  function ensureAudio() {
+    if (timer.ctx) { return; }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { timer.ctx = new AC(); }
+    } catch (err) { timer.ctx = null; }
+    if (timer.ctx && timer.ctx.state === 'suspended' && timer.ctx.resume) { try { timer.ctx.resume(); } catch (err2) { /* ignore */ } }
+  }
+  function beep(freq, dur, times) {
+    if (!state.settings.sound || !timer.ctx) { return; }
+    try {
+      var c = timer.ctx;
+      for (var i = 0; i < times; i++) {
+        var o = c.createOscillator(), g = c.createGain();
+        var t0 = c.currentTime + i * (dur + 0.09);
+        o.type = 'sine';
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g);
+        g.connect(c.destination);
+        o.start(t0);
+        o.stop(t0 + dur + 0.03);
+      }
+    } catch (err) { /* ignore */ }
+  }
+  function buzz(pattern) {
+    if (state.settings.haptics && navigator.vibrate) { try { navigator.vibrate(pattern); } catch (err) { /* ignore */ } }
+  }
+  function reqLock() {
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request('screen').then(function (l) {
+          timer.lock = l;
+          if (l.addEventListener) { l.addEventListener('release', function () { if (timer.lock === l) { timer.lock = null; } }); }
+        }).catch(function () { /* silent fallback */ });
+      }
+    } catch (err) { /* silent fallback */ }
+  }
+  function relLock() {
+    var l = timer.lock;
+    timer.lock = null;
+    if (l && l.release) { try { l.release().catch(function () { /* ignore */ }); } catch (err) { /* ignore */ } }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (timer.run && document.visibilityState === 'visible' && !timer.lock) { reqLock(); }
+  });
+
+  function startTimer() {
+    ensureAudio();
+    ui.result = null;
+    var rb = $('resultBox'); if (rb) { clear(rb); }
+    timer.run = true;
+    timer.cue = [false, false, false];
+    timer.start = performance.now();
+    timer.el = 0;
+    reqLock();
+    var b = $('tbtn');
+    b.textContent = 'Stop';
+    b.setAttribute('aria-disabled', 'false');
+    timer.raf = requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    if (!timer.run) { return; }
+    timer.el = (now - timer.start) / 1000;
+    if (machine().band) {
+      if (!timer.cue[0] && timer.el >= 25) { timer.cue[0] = true; beep(660, 0.16, 1); buzz(60); }
+      if (!timer.cue[1] && timer.el >= 30) { timer.cue[1] = true; beep(880, 0.16, 2); buzz([80, 60, 80]); }
+      if (!timer.cue[2] && timer.el >= 36) { timer.cue[2] = true; beep(330, 0.4, 3); buzz([200, 100, 200]); }
+    }
+    updateTimerUI();
+    timer.raf = requestAnimationFrame(tick);
+  }
+  function verdictFor(s) {
+    if (s < 20) { return { label: 'Too fast', sym: 'fast' }; }
+    if (s < 25) { return { label: 'A little fast', sym: 'fast' }; }
+    if (s <= 30) { return { label: 'In the band', sym: null }; }
+    if (s <= 35) { return { label: 'A little slow', sym: 'slow' }; }
+    return { label: 'Too slow', sym: 'slow' };
+  }
+  function updateTimerUI() {
+    var n = $('tnum');
+    if (!n) { return; }
+    n.textContent = timer.el.toFixed(1);
+    var f = $('tfill');
+    if (f) { f.style.width = Math.min(100, timer.el / 45 * 100) + '%'; }
+    var st = $('tstatus');
+    if (st && timer.run) {
+      if (!machine().band) { st.textContent = 'Brewing. Elapsed time only.'; }
+      else if (timer.el >= 36) { st.textContent = 'Overrun. Stop the shot.'; }
+      else if (timer.el >= 30) { st.textContent = 'Past the band.'; }
+      else if (timer.el >= 25) { st.textContent = 'In the band. Stop when you hit your yield.'; }
+      else { st.textContent = 'Pulling...'; }
+    }
+  }
+  function stopTimer(silent) {
+    if (!timer.run) { return; }
+    timer.run = false;
+    cancelAnimationFrame(timer.raf);
+    relLock();
+    var final = timer.el;
+    if (silent) { timer.el = 0; return; }
+    ui.result = { time: Math.round(final * 10) / 10 };
+    var b = $('tbtn');
+    if (b) { b.textContent = 'Start'; }
+    updateTimerUI();
+    var st = $('tstatus'); if (st) { st.textContent = 'Stopped at ' + final.toFixed(1) + ' seconds.'; }
+    syncStartAfterStop();
+    renderResult();
+  }
+  function syncStartAfterStop() {
+    var b = $('tbtn');
+    if (b) { b.setAttribute('aria-disabled', allChecked() ? 'false' : 'true'); }
+  }
+  function renderResult() {
+    var box = $('resultBox');
+    if (!box) { return; }
+    clear(box);
+    if (!ui.result) { return; }
+    var t = ui.result.time;
+    var card = el('div', { class: 'card result' });
+    card.appendChild(el('h3', { text: 'Shot result' }));
+    card.appendChild(el('div', { class: 'bignum', text: t.toFixed(1) + ' s' }));
+    if (machine().band) {
+      var v = verdictFor(t);
+      card.appendChild(el('p', { text: v.label + '. The target is 25 to 30 seconds.' }));
+      if (v.sym) {
+        card.appendChild(el('p', { class: 'small', text: 'The Fix tab can rank what to change for a shot that ran ' + (v.sym === 'fast' ? 'fast' : 'slow') + '.' }));
+      }
+    } else {
+      card.appendChild(el('p', { class: 'small', text: 'Your machine sets the brew time, so there is no verdict. It is saved with the entry.' }));
+    }
+    var row = el('div', { class: 'btnrow' }, [el('button', { class: 'btn primary', type: 'button', text: 'Log this shot', on: { click: logThisShot } })]);
+    if (machine().band) {
+      var vv = verdictFor(t);
+      if (vv.sym) { row.appendChild(el('button', { class: 'btn', type: 'button', text: 'Get a fix', on: { click: function () { ui.symptom = vv.sym; renderFix(); showTab('fix'); } } })); }
+    }
+    card.appendChild(row);
+    box.appendChild(card);
+  }
+  function logThisShot() {
+    var t = ui.result ? ui.result.time : null;
+    ui.draft.dose = state.calc.dose;
+    ui.draft.yield = state.calc.yield;
+    ui.draft.time = t ? String(t) : '';
+    renderJournal();
+    showTab('journal');
+    var g = $('j-grind');
+    if (g) { g.focus(); }
+  }
+
+  /* ---------- calc tab ---------- */
+  function renderCalc() {
+    var p = $('p-calc');
+    clear(p);
+    p.appendChild(el('h2', { id: 'h-calc', text: 'Recipe calculator' }));
+    p.appendChild(el('p', { class: 'lead', text: 'Edit any two of dose, yield and ratio. The third is calculated.' }));
+
+    var card = el('div', { class: 'card' });
+    card.appendChild(el('div', { class: 'pills', role: 'group', 'aria-label': 'Ratio presets' },
+      Object.keys(C.PRESETS).map(function (k) {
+        return el('button', { class: 'pill', type: 'button', 'data-preset': k, 'aria-pressed': 'false', on: { click: function () { applyPreset(k); } } },
+          [k.charAt(0).toUpperCase() + k.slice(1) + ' 1:' + C.PRESETS[k]]);
+      })));
+    card.appendChild(calcField('dose', 'Dose in', wUnit()));
+    card.appendChild(calcField('yield', 'Yield out', wUnit()));
+    var rf = el('label', { class: 'field' }, [
+      el('span', { class: 'lbl' }, [el('span', { text: 'Ratio' }), el('span', { class: 'tag', id: 'tag-ratio' })]),
+      el('div', { class: 'ratiorow' }, [el('span', { class: 'pre', text: '1 :' }),
+        el('input', { type: 'text', inputmode: 'decimal', id: 'in-ratio', autocomplete: 'off', on: { input: function (e) { onCalcInput('ratio', e.target.value); } } })])
+    ]);
+    card.appendChild(rf);
+    card.appendChild(el('div', { class: 'pills', role: 'group', 'aria-label': 'Weight units' }, [
+      el('button', { class: 'pill', type: 'button', id: 'u-metric', 'aria-pressed': imperial() ? 'false' : 'true', text: 'Grams', on: { click: function () { setUnits('metric'); } } }),
+      el('button', { class: 'pill', type: 'button', id: 'u-imp', 'aria-pressed': imperial() ? 'true' : 'false', text: 'Ounces', on: { click: function () { setUnits('imperial'); } } })
+    ]));
+    p.appendChild(card);
+
+    if (machine().band) {
+      p.appendChild(el('div', { class: 'card' }, [el('h3', { text: 'Target time' }), el('p', { text: 'Aim for 25 to 30 seconds from the first drop of pump pressure to the end of the shot. If the yield arrives much sooner or later, the grind is the first thing to change.' })]));
+    } else {
+      p.appendChild(el('div', { class: 'card' }, [el('h3', { text: 'Machine note' }), el('p', { text: 'Your machine sets the brew time. Use the ratio to compare cup sizes and capsules, and note what you like in the journal.' })]));
+    }
+    writeCalc(null);
+  }
+  function calcField(f, label, unit) {
+    return el('label', { class: 'field' }, [
+      el('span', { class: 'lbl' }, [el('span', { text: label + ' (' + unit + ')' }), el('span', { class: 'tag', id: 'tag-' + f })]),
+      el('input', { type: 'text', inputmode: 'decimal', id: 'in-' + f, autocomplete: 'off', on: { input: function (e) { onCalcInput(f, e.target.value); } } })
+    ]);
+  }
+  function computedField() {
+    var o = state.calc.order;
+    return ['dose', 'yield', 'ratio'].filter(function (k) { return o.indexOf(k) < 0; })[0];
+  }
+  function touch(f) {
+    var o = state.calc.order.filter(function (k) { return k !== f; });
+    o.unshift(f);
+    state.calc.order = o.slice(0, 2);
+  }
+  function solveCalc() {
+    var c = state.calc;
+    var comp = computedField();
+    var v = { dose: c.dose, yield: c.yield, ratio: c.ratio };
+    v[comp] = null;
+    var r = C.solveRatio(v);
+    if (r) { c.dose = r.dose; c.yield = r.yield; c.ratio = r.ratio; }
+  }
+  function onCalcInput(f, raw) {
+    var c = state.calc;
+    var v;
+    if (f === 'ratio') { v = parseFloat(String(raw).replace(',', '.')); if (!(v > 0)) { return; } c.ratio = v; }
+    else { v = wParse(raw); if (v === null) { return; } c[f] = v; }
+    touch(f);
+    solveCalc();
+    save();
+    writeCalc(f);
+  }
+  function applyPreset(k) {
+    var c = state.calc;
+    c.ratio = C.PRESETS[k];
+    var keep = c.order[0] === 'ratio' ? c.order[1] : c.order[0];
+    state.calc.order = ['ratio', keep];
+    solveCalc();
+    save();
+    writeCalc(null);
+  }
+  function writeCalc(skip) {
+    var c = state.calc;
+    var comp = computedField();
+    var vals = { dose: wShow(c.dose), yield: wShow(c.yield), ratio: trim(c.ratio, 2) };
+    ['dose', 'yield', 'ratio'].forEach(function (f) {
+      var inp = $('in-' + f);
+      if (!inp) { return; }
+      if (f !== skip) { inp.value = vals[f]; }
+      inp.classList.toggle('computed', f === comp);
+      var tg = $('tag-' + f);
+      if (tg) { tg.textContent = f === comp ? 'calculated' : ''; }
+    });
+    var pills = $('p-calc').querySelectorAll('[data-preset]');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].setAttribute('aria-pressed', Math.abs(C.PRESETS[pills[i].getAttribute('data-preset')] - c.ratio) < 0.005 ? 'true' : 'false');
+    }
+  }
+  function setUnits(u) {
+    state.settings.units = u;
+    save();
+    render();
+  }
+
+  /* ---------- drinks tab ---------- */
+  function renderDrinks() {
+    var p = $('p-drinks');
+    clear(p);
+    p.appendChild(el('h2', { id: 'h-drinks', text: 'Drink library' }));
+    p.appendChild(el('p', { class: 'lead', text: machine().drinks }));
+    var cups = el('div', { class: 'pills', role: 'group', 'aria-label': 'Cup size' });
+    [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']].forEach(function (c) {
+      cups.appendChild(el('button', { class: 'pill', type: 'button', 'aria-pressed': state.settings.cup === c[0] ? 'true' : 'false', text: c[1], on: { click: function () { state.settings.cup = c[0]; save(); renderDrinks(); } } }));
+    });
+    p.appendChild(cups);
+    p.appendChild(el('div', { class: 'pills', role: 'group', 'aria-label': 'Units' }, [
+      el('button', { class: 'pill', type: 'button', 'aria-pressed': imperial() ? 'false' : 'true', text: 'ml', on: { click: function () { setUnits('metric'); } } }),
+      el('button', { class: 'pill', type: 'button', 'aria-pressed': imperial() ? 'true' : 'false', text: 'fl oz', on: { click: function () { setUnits('imperial'); } } })
+    ]));
+    C.DRINKS.forEach(function (d) {
+      var s = C.scaleDrink(d, state.settings.cup);
+      var ul = el('ul', {});
+      ul.appendChild(el('li', { class: 'first', text: s.shots + (s.shots === 1 ? ' shot' : ' shots') + ' of espresso' }));
+      s.liquids.forEach(function (q) { ul.appendChild(el('li', { text: amtText(q) + ' ' + q.name + (q.note ? ', ' + q.note : '') })); });
+      if (s.foamMl > 0) { ul.appendChild(el('li', { text: 'Foam: ' + volText(s.foamMl) + ' ' + d.foam })); }
+      else if (s.foam !== 'none') { ul.appendChild(el('li', { text: 'Foam: ' + s.foam })); }
+      p.appendChild(el('div', { class: 'card drink' }, [
+        el('h3', {}, [el('span', { text: s.name }), el('span', { class: 'cup', text: volText(s.cup) + ' cup' })]), ul]));
+    });
+  }
+
+  /* ---------- milk tab ---------- */
+  function renderMilk() {
+    var p = $('p-milk');
+    clear(p);
+    var m = machine();
+    p.appendChild(el('h2', { id: 'h-milk', text: 'Milk guide' }));
+    p.appendChild(el('p', { class: 'lead', text: m.name + ' method: ' + (m.milk === 'wand' ? 'steam wand' : m.milk === 'carafe' ? 'built-in carafe' : 'handheld frother or no milk system') + '.' }));
+    var card = el('div', { class: 'card' });
+    card.appendChild(el('h3', { text: 'Target temperature' }));
+    card.appendChild(el('div', { class: 'bignum', text: tempText(55) + ' to ' + tempText(65) }));
+    var gauge = el('div', { class: 'gauge', role: 'img', 'aria-label': 'Gauge from 20 to 80 degrees Celsius with the target 55 to 65 shaded and a hard stop at 70' });
+    function pct(c) { return ((c - 20) / 60 * 100); }
+    gauge.appendChild(el('div', { class: 'zone', style: 'left:' + pct(55) + '%;width:' + (pct(65) - pct(55)) + '%' }));
+    gauge.appendChild(el('div', { class: 'stop', style: 'left:' + pct(70) + '%' }));
+    card.appendChild(gauge);
+    card.appendChild(el('p', { class: 'small', text: 'Shaded: ' + tempText(55) + ' to ' + tempText(65) + ' (130 to 150 \u00B0F is the same range in Fahrenheit).' }));
+    card.appendChild(el('p', { class: 'warn', text: 'Hard stop at ' + tempText(70) + ' (160 \u00B0F). Above that, milk scalds and loses its sweetness.' }));
+    p.appendChild(card);
+
+    var ol = el('ul', { class: 'steps' });
+    MILK[m.milk].forEach(function (s) {
+      ol.appendChild(el('li', {}, [el('div', { class: 'step', style: 'cursor:default' }, [el('span', { class: 'box', text: '\u2022', style: 'color:var(--copper)', 'aria-hidden': 'true' }), el('span', {}, [el('span', { class: 'stitle', text: s[0] }), el('span', { class: 'sdesc', text: s[1] })])])]));
+    });
+    p.appendChild(el('div', { class: 'card' }, [el('h3', { text: m.milk === 'wand' ? 'Wand steps' : m.milk === 'carafe' ? 'Carafe steps' : 'Options' }), ol]));
+  }
+
+  /* ---------- fix tab ---------- */
+  function renderFix() {
+    var p = $('p-fix');
+    clear(p);
+    var m = machine();
+    p.appendChild(el('h2', { id: 'h-fix', text: 'Dial in doctor' }));
+    p.appendChild(el('p', { class: 'lead', text: 'Pick what the shot tastes or looks like. Fixes are ranked grind first, then dose, yield, temperature and tamp.' }));
+    var pills = el('div', { class: 'pills', role: 'group', 'aria-label': 'Symptom' });
+    SYMPTOMS.forEach(function (s) {
+      pills.appendChild(el('button', { class: 'pill', type: 'button', 'aria-pressed': ui.symptom === s.id ? 'true' : 'false', text: s.label, on: { click: function () { ui.symptom = s.id; renderFix(); } } }));
+    });
+    p.appendChild(pills);
+    var cur = SYMPTOMS.filter(function (s) { return s.id === ui.symptom; })[0];
+    var list = C.rankFixes(ui.symptom, mid());
+    var ul = el('ol', { class: 'fixes' });
+    list.forEach(function (f) {
+      ul.appendChild(el('li', {}, [el('span', {}, [el('span', { class: 'kind', text: f.kind }), el('span', { text: C.fmtTokens(f.text, state.settings.units, state.settings.temp) })])]));
+    });
+    var card = el('div', { class: 'card' }, [el('h3', { text: cur.label + ' on ' + m.name }), el('p', { class: 'small', text: cur.blurb }), ul]);
+    var mm = mid();
+    if (mm === 'super') { card.appendChild(el('p', { class: 'note', text: 'A superautomatic exposes only the grind dial, the strength setting and the water volume, so only those are listed.' })); }
+    else if (mm === 'pod') { card.appendChild(el('p', { class: 'note', text: 'A capsule machine lets you change the capsule, the water volume and the descaling schedule, so only those are listed.' })); }
+    else if (mm === 'lever') { card.appendChild(el('p', { class: 'note', text: 'A lever machine has no temperature dial, so temperature surfing (how long you wait between pulls) stands in for it, and the pressure ramp is added.' })); }
+    else { card.appendChild(el('p', { class: 'note', text: 'Change one thing at a time and pull another shot before changing the next.' })); }
+    p.appendChild(card);
+  }
+
+  /* ---------- journal tab ---------- */
+  function today() {
+    var d = new Date();
+    function z(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  }
+  function renderJournal() {
+    var p = $('p-journal');
+    clear(p);
+    p.appendChild(el('h2', { id: 'h-journal', text: 'Shot journal' }));
+    p.appendChild(el('p', { class: 'lead', text: 'Write down what you pulled and how it tasted.' }));
+
+    var dr = ui.draft;
+    if (dr.dose === null) { dr.dose = state.calc.dose; }
+    if (dr.yield === null) { dr.yield = state.calc.yield; }
+    var form = el('div', { class: 'card' });
+    form.appendChild(el('h3', { text: 'New entry' }));
+    var g2 = el('div', { class: 'grid2' }, [
+      jField('j-dose', 'Dose (' + wUnit() + ')', wShow(dr.dose), 'decimal'),
+      jField('j-yield', 'Yield (' + wUnit() + ')', wShow(dr.yield), 'decimal'),
+      jField('j-time', 'Time (s)', dr.time, 'decimal'),
+      jField('j-grind', 'Grind setting', dr.grind, 'text')
+    ]);
+    form.appendChild(g2);
+    form.appendChild(jField('j-beans', 'Beans', dr.beans, 'text'));
+    var stars = el('div', { class: 'stars', role: 'group', 'aria-label': 'Rating from 1 to 5' });
+    for (var i = 1; i <= 5; i++) {
+      (function (n) {
+        var b = el('button', { class: 'starbtn', type: 'button', 'aria-label': n + (n === 1 ? ' star' : ' stars'), 'aria-pressed': dr.rating >= n ? 'true' : 'false', on: { click: function () { dr.rating = dr.rating === n ? 0 : n; syncStars(); } } }, [icon('star')]);
+        stars.appendChild(b);
+      })(i);
+    }
+    form.appendChild(el('div', { class: 'field' }, [el('span', { class: 'lbl' }, [el('span', { text: 'Rating' })]), stars]));
+    form.appendChild(el('label', { class: 'field' }, [el('span', { class: 'lbl' }, [el('span', { text: 'Notes' })]),
+      el('textarea', { id: 'j-notes', maxlength: '500', on: { input: function (e) { ui.draft.notes = e.target.value; } } })]));
+    form.appendChild(el('div', { class: 'btnrow' }, [
+      el('button', { class: 'btn primary', type: 'button', text: 'Save entry', on: { click: saveEntry } }),
+      el('button', { class: 'btn', type: 'button', text: 'Clear form', on: { click: function () { ui.draft = { dose: null, yield: null, time: '', grind: '', beans: '', rating: 0, notes: '' }; renderJournal(); } } })
+    ]));
+    form.appendChild(el('div', { class: 'status', id: 'j-status', 'aria-live': 'polite' }));
+    p.appendChild(form);
+    $('j-notes').value = dr.notes;
+    bindDraft();
+
+    p.appendChild(statsCard());
+
+    var list = state.journal.slice().sort(function (a, b) { return b.ts - a.ts; });
+    if (!list.length) {
+      p.appendChild(el('div', { class: 'card' }, [el('p', { class: 'small', text: 'No entries yet. Pull a shot, then tap Log this shot, or fill in the form above.' })]));
+    }
+    list.forEach(function (e) {
+      var ratio = e.dose && e.yield ? '1:' + trim(e.yield / e.dose, 2) : '';
+      var bits = [];
+      if (e.dose && e.yield) { bits.push(wShow(e.dose) + ' ' + wUnit() + ' in, ' + wShow(e.yield) + ' ' + wUnit() + ' out (' + ratio + ')'); }
+      if (e.time) { bits.push(trim(e.time, 1) + ' s'); }
+      if (e.grind) { bits.push('grind ' + e.grind); }
+      var card = el('div', { class: 'card entry' });
+      card.appendChild(el('div', { class: 'head' }, [el('h3', { text: e.beans || 'Unnamed beans' }), el('span', { class: 'rate', text: e.rating ? e.rating + ' of 5' : 'unrated' })]));
+      card.appendChild(el('div', { class: 'when', text: (e.date || new Date(e.ts).toLocaleDateString()) + ' \u00B7 ' + MACHINES[e.machine].name }));
+      if (bits.length) { card.appendChild(el('p', { text: bits.join(', ') })); }
+      if (e.notes) { card.appendChild(el('p', { class: 'small', text: e.notes })); }
+      card.appendChild(el('button', { class: 'btn danger delbtn', type: 'button', text: 'Delete', on: { click: function () { askDelete(e.id); } } }));
+      p.appendChild(card);
+    });
+  }
+  function jField(id, label, value, mode) {
+    var props = { type: 'text', id: id, autocomplete: 'off' };
+    if (mode === 'decimal') { props.inputmode = 'decimal'; }
+    var inp = el('input', props);
+    inp.value = value === null || value === undefined ? '' : value;
+    return el('label', { class: 'field' }, [el('span', { class: 'lbl' }, [el('span', { text: label })]), inp]);
+  }
+  function bindDraft() {
+    var map = { 'j-dose': 'dose', 'j-yield': 'yield', 'j-time': 'time', 'j-grind': 'grind', 'j-beans': 'beans' };
+    Object.keys(map).forEach(function (id) {
+      $(id).addEventListener('input', function (e) {
+        var k = map[id], v = e.target.value;
+        if (k === 'dose' || k === 'yield') { var g = wParse(v); ui.draft[k] = g === null ? ui.draft[k] : g; }
+        else { ui.draft[k] = v; }
+      });
+    });
+  }
+  function syncStars() {
+    var bs = $('p-journal').querySelectorAll('.starbtn');
+    for (var i = 0; i < bs.length; i++) { bs[i].setAttribute('aria-pressed', ui.draft.rating >= i + 1 ? 'true' : 'false'); }
+  }
+  function saveEntry() {
+    var dr = ui.draft;
+    var doseG = wParse($('j-dose').value), yieldG = wParse($('j-yield').value);
+    var t = parseFloat(String($('j-time').value).replace(',', '.'));
+    var st = $('j-status');
+    if (!doseG && !yieldG && !(t > 0) && !$('j-beans').value.trim() && !dr.rating) { st.textContent = 'Add at least a dose, a time, beans or a rating.'; return; }
+    var now = Date.now();
+    var entry = cleanEntry({
+      id: now.toString(36) + Math.random().toString(36).slice(2, 7), ts: now, date: today(), machine: mid(),
+      dose: doseG, yield: yieldG, time: t > 0 ? t : null, grind: $('j-grind').value.trim(), beans: $('j-beans').value.trim(),
+      rating: dr.rating, notes: $('j-notes').value.trim()
+    });
+    state.journal.push(entry);
+    save();
+    ui.draft = { dose: null, yield: null, time: '', grind: dr.grind, beans: dr.beans, rating: 0, notes: '' };
+    ui.result = null;
+    renderJournal();
+    $('j-status').textContent = 'Entry saved.';
+  }
+  function statsCard() {
+    var J = state.journal;
+    var card = el('div', { class: 'card' });
+    card.appendChild(el('h3', { text: 'Stats' }));
+    if (!J.length) { card.appendChild(el('p', { class: 'small', text: 'Stats appear after your first entry.' })); return card; }
+    var rated = J.filter(function (e) { return e.rating > 0; });
+    var avgR = rated.length ? rated.reduce(function (s, e) { return s + e.rating; }, 0) / rated.length : null;
+    var withRatio = J.filter(function (e) { return e.dose && e.yield; });
+    var avgRatio = withRatio.length ? withRatio.reduce(function (s, e) { return s + e.yield / e.dose; }, 0) / withRatio.length : null;
+    var withTime = J.filter(function (e) { return e.time; });
+    var avgT = withTime.length ? withTime.reduce(function (s, e) { return s + e.time; }, 0) / withTime.length : null;
+    var groups = {};
+    rated.forEach(function (e) {
+      var k = e.beans.trim().toLowerCase();
+      if (!k) { return; }
+      if (!groups[k]) { groups[k] = { name: e.beans.trim(), sum: 0, n: 0 }; }
+      groups[k].sum += e.rating; groups[k].n += 1;
+    });
+    var best = null;
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k], avg = g.sum / g.n;
+      if (!best || avg > best.avg || (avg === best.avg && g.n > best.n)) { best = { name: g.name, avg: avg, n: g.n }; }
+    });
+    function stat(v, l) { return el('div', { class: 'stat' }, [el('b', { text: v }), el('span', { text: l })]); }
+    card.appendChild(el('div', { class: 'stats' }, [
+      stat(avgR === null ? 'none' : trim(avgR, 1) + ' of 5', 'Average rating'),
+      stat(avgRatio === null ? 'none' : '1:' + trim(avgRatio, 2), 'Average ratio'),
+      stat(avgT === null ? 'none' : trim(avgT, 1) + ' s', 'Average time'),
+      stat(best ? best.name : 'none', best ? 'Best rated beans (' + trim(best.avg, 1) + ')' : 'Best rated beans')
+    ]));
+    card.appendChild(sparkline(rated));
+    return card;
+  }
+  function sparkline(rated) {
+    var pts = rated.slice().sort(function (a, b) { return a.ts - b.ts; }).slice(-10);
+    var NS = 'http://www.w3.org/2000/svg';
+    var wrap = el('div', {});
+    wrap.appendChild(el('div', { class: 'small', text: 'Last ' + pts.length + ' ratings' }));
+    if (pts.length < 2) { wrap.appendChild(el('p', { class: 'small', text: 'Rate at least two shots to see the trend.' })); return wrap; }
+    var W = 240, H = 56, pad = 6;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Sparkline of the last ' + pts.length + ' ratings: ' + pts.map(function (e) { return e.rating; }).join(', '));
+    svg.setAttribute('style', 'width:100%;height:auto;display:block');
+    function X(i) { return pad + i * (W - 2 * pad) / (pts.length - 1); }
+    function Y(r) { return H - pad - (r - 1) * (H - 2 * pad) / 4; }
+    var line = document.createElementNS(NS, 'polyline');
+    line.setAttribute('points', pts.map(function (e, i) { return X(i).toFixed(1) + ',' + Y(e.rating).toFixed(1); }).join(' '));
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', '#D9915A');
+    line.setAttribute('stroke-width', '2.5');
+    line.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(line);
+    pts.forEach(function (e, i) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', X(i).toFixed(1)); c.setAttribute('cy', Y(e.rating).toFixed(1)); c.setAttribute('r', '3.5');
+      c.setAttribute('fill', i === pts.length - 1 ? '#F0714A' : '#F1DFC4');
+      svg.appendChild(c);
+    });
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
+  /* ---------- modals (no browser dialogs) ---------- */
+  function openModal(title, bodyFn) {
+    var o = $('modal');
+    clear(o);
+    o.setAttribute('aria-label', title);
+    var sheet = el('div', { class: 'sheet card' });
+    sheet.appendChild(el('div', { class: 'modalhead' }, [el('h2', { text: title }), el('button', { class: 'iconbtn', type: 'button', 'aria-label': 'Close', on: { click: closeModal } }, [icon('close')])]));
+    bodyFn(sheet);
+    o.appendChild(sheet);
+    o.hidden = false;
+    var f = sheet.querySelector('button, input, select');
+    if (f) { f.focus(); }
+  }
+  function closeModal() { $('modal').hidden = true; clear($('modal')); }
+  function confirmStep(title, message, okLabel, onOk) {
+    openModal(title, function (sheet) {
+      sheet.appendChild(el('p', { text: message }));
+      sheet.appendChild(el('div', { class: 'btnrow' }, [
+        el('button', { class: 'btn', type: 'button', text: 'Cancel', on: { click: closeModal } }),
+        el('button', { class: 'btn danger', type: 'button', text: okLabel, on: { click: function () { closeModal(); onOk(); } } })
+      ]));
+    });
+  }
+  function askDelete(id) {
+    confirmStep('Delete this entry?', 'This removes the journal entry from this device. It cannot be undone unless you have a backup.', 'Delete entry', function () {
+      state.journal = state.journal.filter(function (e) { return e.id !== id; });
+      save();
+      renderJournal();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') { return; }
+    if (!$('modal').hidden) { closeModal(); }
+    else if (!$('machineOverlay').hidden && state.machine) { closeMachine(); }
+  });
+
+  /* ---------- settings ---------- */
+  function seg(label, kids) { return el('div', { class: 'seg' }, [el('h3', { text: label })].concat(kids)); }
+  function pillGroup(label, opts, current, onPick) {
+    return el('div', { class: 'pills', role: 'group', 'aria-label': label }, opts.map(function (o) {
+      return el('button', { class: 'pill', type: 'button', 'aria-pressed': current === o[0] ? 'true' : 'false', text: o[1], on: { click: function (e) {
+        onPick(o[0]);
+        var sibs = e.currentTarget.parentNode.children;
+        for (var i = 0; i < sibs.length; i++) { sibs[i].setAttribute('aria-pressed', sibs[i] === e.currentTarget ? 'true' : 'false'); }
+      } } });
+    }));
+  }
+  function toggleRow(label, key) {
+    var b = el('button', { class: 'pill', type: 'button', 'aria-pressed': state.settings[key] ? 'true' : 'false', text: state.settings[key] ? 'On' : 'Off', on: { click: function () {
+      state.settings[key] = !state.settings[key];
+      b.setAttribute('aria-pressed', state.settings[key] ? 'true' : 'false');
+      b.textContent = state.settings[key] ? 'On' : 'Off';
+      save();
+      if (state.settings[key] && key === 'haptics' && navigator.vibrate) { try { navigator.vibrate(40); } catch (err) { /* ignore */ } }
+    } } });
+    return el('div', { class: 'toggle' }, [el('span', { text: label }), b]);
+  }
+  function openSettings() {
+    openModal('Settings', function (sheet) {
+      sheet.appendChild(seg('Units', [
+        pillGroup('Weight and volume units', [['metric', 'Metric'], ['imperial', 'Imperial']], state.settings.units, function (v) { state.settings.units = v; save(); render(); }),
+        pillGroup('Temperature unit', [['C', 'Celsius'], ['F', 'Fahrenheit']], state.settings.temp, function (v) { state.settings.temp = v; save(); render(); })
+      ]));
+      sheet.appendChild(seg('Default machine', [
+        pillGroup('Default machine', Object.keys(MACHINES).map(function (k) { return [k, MACHINES[k].name]; }), state.machine, function (v) { stopTimer(true); state.machine = v; ui.result = null; save(); render(); })
+      ]));
+      sheet.appendChild(seg('Sound and haptics', [toggleRow('Timer beeps', 'sound'), toggleRow('Vibration cues', 'haptics')]));
+      var status = el('div', { class: 'status', id: 's-status', 'aria-live': 'polite' });
+      var file = el('input', { type: 'file', accept: 'application/json,.json', id: 's-file', class: 'sr', on: { change: function (e) { restoreFile(e.target.files && e.target.files[0], status); e.target.value = ''; } } });
+      sheet.appendChild(seg('Backup and restore', [
+        el('p', { class: 'small', text: 'Everything is stored only on this device. Download a backup file now and then.' }),
+        el('div', { class: 'btnrow' }, [
+          el('button', { class: 'btn', type: 'button', text: 'Download backup', on: { click: function () { downloadBackup(status); } } }),
+          el('button', { class: 'btn', type: 'button', text: 'Restore from file', on: { click: function () { file.click(); } } })
+        ]),
+        file, status
+      ]));
+      sheet.appendChild(seg('Reset', [
+        el('p', { class: 'small', text: 'Erases your journal, settings and machine choice from this device.' }),
+        el('button', { class: 'btn danger', type: 'button', text: 'Reset everything', on: { click: function () {
+          closeModal();
+          confirmStep('Reset everything?', 'This erases every journal entry and setting on this device. Download a backup first if you want to keep them.', 'Erase all', doReset);
+        } } })
+      ]));
+    });
+  }
+  function doReset() {
+    stopTimer(true);
+    try { localStorage.removeItem(KEY); } catch (err) { /* ignore */ }
+    state = defaults();
+    ui.draft = { dose: null, yield: null, time: '', grind: '', beans: '', rating: 0, notes: '' };
+    ui.checks = {};
+    ui.result = null;
+    render();
+    openMachine(false);
+  }
+  function downloadBackup(status) {
+    try {
+      var data = { app: 'pull-point', version: VERSION, exported: new Date().toISOString(), machine: state.machine, settings: state.settings, calc: state.calc, journal: state.journal };
+      var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'pull-point-backup-' + today() + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      status.textContent = 'Backup downloaded.';
+    } catch (err) { status.textContent = 'Could not create the backup on this browser.'; }
+  }
+  function validateBackup(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) { return 'That file is not a Pull Point backup.'; }
+    if (obj.app !== undefined && obj.app !== 'pull-point') { return 'That backup belongs to a different app.'; }
+    if (typeof obj.version !== 'number' || obj.version < 1) { return 'That backup has no version number.'; }
+    if (obj.version > VERSION) { return 'That backup is from a newer version of Pull Point.'; }
+    if (!Array.isArray(obj.journal)) { return 'That backup has no journal list.'; }
+    return null;
+  }
+  function restoreFile(f, status) {
+    if (!f) { return; }
+    if (f.size > 5 * 1024 * 1024) { status.textContent = 'That file is too large to be a backup.'; return; }
+    var r = new FileReader();
+    r.onload = function () {
+      var obj;
+      try { obj = JSON.parse(String(r.result)); } catch (err) { status.textContent = 'That file is not valid JSON.'; return; }
+      var bad = validateBackup(obj);
+      if (bad) { status.textContent = bad; return; }
+      var have = {};
+      state.journal.forEach(function (e) { have[e.id] = true; });
+      var added = 0, skipped = 0;
+      obj.journal.forEach(function (raw) {
+        var e = cleanEntry(raw);
+        if (!e) { skipped++; return; }
+        if (have[e.id]) { skipped++; return; }
+        have[e.id] = true;
+        state.journal.push(e);
+        added++;
+      });
+      if (!state.machine && MACHINES[obj.machine]) { state.machine = obj.machine; }
+      save();
+      render();
+      status.textContent = 'Merged ' + added + ' new ' + (added === 1 ? 'entry' : 'entries') + (skipped ? ', skipped ' + skipped + ' duplicate or invalid.' : '.');
+    };
+    r.onerror = function () { status.textContent = 'Could not read that file.'; };
+    r.readAsText(f);
+  }
+
+  /* ---------- one shared render ---------- */
+  function render() {
+    renderHeader();
+    renderShot();
+    renderCalc();
+    renderDrinks();
+    renderMilk();
+    renderFix();
+    renderJournal();
+    renderTabs();
+    TABS.forEach(function (t) { $('p-' + t.id).hidden = t.id !== ui.tab; });
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    load();
+    $('brandIco').appendChild(icon('coffee'));
+    $('gearBtn').appendChild(icon('gear'));
+    $('machineChip').addEventListener('click', function () { openMachine(!!state.machine); });
+    $('gearBtn').addEventListener('click', openSettings);
+    render();
+    if (!state.machine) { openMachine(false); }
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
